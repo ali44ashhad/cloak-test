@@ -3,12 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "workspaces": ["apps/web", "apps/api"],
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
   "scripts": {
-    "dev": "concurrently -n web,api -c blue,magenta --kill-others-on-fail \"npm -w apps/web run dev\" \"npm -w apps/api run dev\"",
-    "build": "npm -w apps/web run build",
-    "build:all": "npm -w apps/web run build && npm -w apps/api run build",
-    "start": "npm -w apps/api run start",
+    "dev": "node init && concurrently -n web,api -c blue,magenta --kill-others-on-fail \"npm -w apps/web run dev\" \"npm -w apps/api run dev\"",
+    "build": "node init && npm -w apps/web run build",
+    "build:all": "node init && npm -w apps/web run build && npm -w apps/api run build",
+    "start": "node init && npm -w apps/api run start",
     "preview": "npm -w apps/web run preview",
     "type-check": "npm -w apps/web run type-check && npm -w apps/api run type-check",
     "install:all": "npm install"

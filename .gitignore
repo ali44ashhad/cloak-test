@@ -4,8 +4,6 @@ dist-ssr
 *.local
 .vite
 .DS_Store
-.env
-.env.*
 !.env.example
 
 *.tsbuildinfo
@@ -15,7 +13,6 @@ server/data
 server/dist
 
 # IDE
-.vscode/*
 !.vscode/extensions.json
 .idea
 *.suo
@@ -23,3 +20,4 @@ server/dist
 *.njsproj
 *.sln
 *.sw?
+config.bat
